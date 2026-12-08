@@ -1,0 +1,294 @@
+/* ==========================================================================
+   GANGSTA TRADING BRAND SHOWCASE (#ventures)
+   Clean asymmetric 12-column editorial campaign spread paired with a
+   full-width monumental staircase poster footer — zero overlap collisions.
+   ========================================================================== */
+
+.gangsta-root {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  border-top: 1px solid var(--color-border);
+  overflow-x: clip;
+  isolation: isolate;
+  padding: 64px 20px 72px;
+}
+
+:root[data-theme="light"] .gangsta-root {
+  background-color: var(--color-bg);
+}
+
+.gangsta-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* Top Internal Editorial Bar */
+.gangsta-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.gangsta-topbar-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+  position: relative;
+}
+
+.gangsta-topbar-line::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 3px;
+  background-color: var(--color-accent);
+}
+
+/* Main Campaign Layout */
+.gangsta-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* Mobile-first diptych row + center column */
+.gangsta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.gangsta-left-photo {
+  grid-column: 1 / 2;
+  grid-row: 1;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+}
+
+.gangsta-right-photo {
+  grid-column: 2 / 3;
+  grid-row: 1;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  margin-top: 20px;
+}
+
+.gangsta-center-col {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 8px;
+}
+
+/* Monumental Staircase Wordmark & Emblem Poster Band */
+.gangsta-poster-band {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 28px;
+}
+
+.gangsta-wordmark-row-1 {
+  width: 100%;
+}
+
+.gangsta-wordmark-layer {
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.gangsta-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--font-hero);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(3.35rem, 16vw, 5.75rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.gangsta-wordmark-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+
+.gangsta-wordmark-line-right {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.gangsta-graphic-layer {
+  width: 82px;
+  align-self: flex-start;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   TABLET (768px - 1023px) — Crisp 12-Col Diptych & Below-Deck Manifesto
+   ========================================================================== */
+@media (min-width: 768px) {
+  .gangsta-root {
+    padding: 76px 32px 84px;
+  }
+
+  .gangsta-topbar {
+    margin-bottom: 44px;
+  }
+
+  .gangsta-stage {
+    gap: 48px;
+  }
+
+  .gangsta-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .gangsta-left-photo {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+    aspect-ratio: 3 / 4;
+  }
+
+  .gangsta-right-photo {
+    grid-column: 7 / span 6;
+    grid-row: 1;
+    aspect-ratio: 3 / 4;
+    margin-top: 28px;
+  }
+
+  .gangsta-center-col {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 28px;
+    padding-top: 12px;
+    align-items: start;
+  }
+
+  .gangsta-center-nav {
+    grid-column: 1 / span 5;
+  }
+
+  .gangsta-intro-block {
+    grid-column: 6 / span 7;
+  }
+
+  .gangsta-poster-band {
+    padding-top: 36px;
+  }
+
+  .gangsta-wordmark {
+    font-size: clamp(5rem, 11vw, 7.5rem);
+    line-height: 0.87;
+    gap: 18px;
+  }
+
+  .gangsta-graphic-layer {
+    position: absolute;
+    left: 4px;
+    bottom: 2px;
+    width: clamp(92px, 10vw, 116px);
+  }
+}
+
+/* ==========================================================================
+   DESKTOP (>= 1024px) — Balanced 3-Column Editorial Campaign + Poster Finale
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .gangsta-root {
+    padding: 88px clamp(40px, 4.2vw, 64px) 96px;
+  }
+
+  .gangsta-topbar {
+    margin-bottom: 52px;
+  }
+
+  .gangsta-stage {
+    gap: 56px;
+  }
+
+  .gangsta-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(24px, 2.8vw, 44px);
+    align-items: start;
+  }
+
+  .gangsta-left-photo {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    aspect-ratio: 3 / 4;
+  }
+
+  .gangsta-center-col {
+    grid-column: 5 / span 4;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-top: 4px;
+  }
+
+  .gangsta-center-nav,
+  .gangsta-intro-block {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .gangsta-right-photo {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+    aspect-ratio: 4 / 5;
+    margin-top: 36px;
+  }
+
+  .gangsta-poster-band {
+    padding-top: 40px;
+  }
+
+  .gangsta-wordmark {
+    font-size: clamp(6.25rem, 9.8vw, 9.75rem);
+    line-height: 0.86;
+    gap: clamp(16px, 1.8vw, 26px);
+  }
+
+  .gangsta-graphic-layer {
+    left: 4px;
+    bottom: 4px;
+    width: clamp(104px, 9.2vw, 132px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-gangsta-animate],
+  [data-gangsta-parallax],
+  [data-gangsta-pointer],
+  [data-gangsta-scroll],
+  [data-gangsta-stroke] {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

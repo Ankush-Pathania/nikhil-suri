@@ -1,0 +1,77 @@
+/* ==========================================================================
+   LET'S CONNECT & FOOTER SECTION (#contact)
+   Part A: Deep black Work With Me + interactive service accordion rows.
+   Part B: Full-width solid primary-red footer + oversized Anton LET'S TALK.
+   ========================================================================== */
+
+.contact-work-band {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  border-top: 1px solid var(--color-border);
+  overflow-x: clip;
+  padding-block: 64px 72px;
+}
+
+:root[data-theme="light"] .contact-work-band {
+  background-color: var(--color-bg);
+}
+
+@media (min-width: 768px) {
+  .contact-work-band {
+    padding-block: 76px 84px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-work-band {
+    padding-block: 88px 96px;
+  }
+}
+
+.contact-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  margin: 0;
+}
+
+.contact-headline-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.footer-lets-talk {
+  font-family: var(--font-hero);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: #000000;
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-align: center;
+  margin: 0;
+  font-size: clamp(3.15rem, 21.4vw, 20.25rem);
+  user-select: none;
+}
+
+@media (min-width: 1440px) {
+  .footer-lets-talk {
+    font-size: 20.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-contact-animate],
+  [data-footer-letter],
+  [data-footer-scroll],
+  [data-footer-pointer] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

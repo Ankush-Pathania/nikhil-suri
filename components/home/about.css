@@ -1,0 +1,495 @@
+/* ==========================================================================
+   ABOUT ME SECTION — MAGAZINE SPREAD COMPOSITION
+   Seamless black continuity from Hero, subtle upper-left grain, restrained
+   bottom-left red glow, overlapping 4-shape graphic, 24px-rounded portrait,
+   and vertical red divider biography.
+   ========================================================================== */
+
+.about-root {
+  --about-bg: #000000;
+  --about-grain-opacity: 0.16;
+  position: relative;
+  width: 100%;
+  min-height: 760px;
+  background-color: var(--about-bg);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  isolation: isolate;
+  padding: 56px 20px 64px;
+}
+
+:root[data-theme="light"] .about-root {
+  --about-bg: #ffffff;
+  --about-grain-opacity: 0.08;
+}
+
+/* Stage 01: Upper-left monochrome grain fading smoothly from top seam and toward right */
+.about-grain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--about-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 100%),
+    radial-gradient(
+      ellipse 68% 78% at 15% 32%,
+      #000000 0%,
+      rgba(0, 0, 0, 0.55) 45%,
+      transparent 80%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 100%),
+    radial-gradient(
+      ellipse 68% 78% at 15% 32%,
+      #000000 0%,
+      rgba(0, 0, 0, 0.55) 45%,
+      transparent 80%
+    );
+  mask-composite: intersect;
+}
+
+/* Stage 01: Restrained dark-red ambient glow near bottom-left */
+.about-ambient-glow {
+  position: absolute;
+  left: -40px;
+  bottom: 24px;
+  z-index: 0;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(184, 0, 32, 0.28) 0%,
+    rgba(255, 37, 37, 0.1) 38%,
+    transparent 72%
+  );
+}
+
+:root[data-theme="light"] .about-ambient-glow {
+  opacity: 0.28;
+}
+
+.about-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* Mobile-first layered portrait + overlapping graphic wrapper */
+.about-visual-cluster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.about-portrait-frame {
+  position: relative;
+  align-self: flex-end;
+  width: 72%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  background-color: transparent;
+  z-index: 10;
+}
+
+.about-portrait-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 78%,
+    rgba(0, 0, 0, 0.5) 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 78%,
+    rgba(0, 0, 0, 0.5) 91%,
+    transparent 100%
+  );
+}
+
+.about-graphic-wrap {
+  position: absolute;
+  left: 0;
+  top: 66%;
+  transform: translateY(-50%);
+  width: 50%;
+  max-width: 215px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.about-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 420px;
+}
+
+.about-info-block {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: var(--color-text-secondary);
+}
+
+.about-info-title {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 0.06em;
+}
+
+/* Right-side Biography */
+.about-bio-wrap {
+  position: relative;
+  z-index: 25;
+  padding-left: 20px;
+}
+
+.about-vertical-divider {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: -24px;
+  width: 1.5px;
+  background-color: var(--color-accent);
+}
+
+.about-hello-mask {
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.about-hello {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 11vw, 4rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.about-bio-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 340px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.62;
+  letter-spacing: 0.015em;
+  color: var(--color-text-secondary);
+}
+
+.about-bio-strong {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Bottom-center Statement */
+.about-footer-statement {
+  position: relative;
+  z-index: 25;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+  padding-top: 8px;
+}
+
+.about-footer-accent {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+@media (max-width: 359px) {
+  .about-info-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* ==========================================================================
+   TABLET (768px - 1199px) — Balanced Asymmetric Magazine Spread
+   ========================================================================== */
+@media (min-width: 768px) {
+  .about-root {
+    min-height: 760px;
+    padding: 0;
+  }
+
+  .about-ambient-glow {
+    left: 2%;
+    bottom: 2%;
+    width: 420px;
+    height: 420px;
+  }
+
+  .about-stage {
+    display: block;
+    min-height: 760px;
+  }
+
+  .about-visual-cluster {
+    display: contents;
+  }
+
+  .about-portrait-frame {
+    position: absolute;
+    left: 27%;
+    top: 14%;
+    width: 295px;
+    max-width: none;
+    height: 295px;
+  }
+
+  .about-label {
+    position: absolute;
+    left: 4.5%;
+    top: 21%;
+    max-width: 225px;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    z-index: 25;
+  }
+
+  .about-graphic-wrap {
+    position: absolute;
+    left: 4.5%;
+    top: 37%;
+    transform: translateY(-50%);
+    width: 220px;
+    max-width: none;
+  }
+
+  .about-info-grid {
+    position: absolute;
+    left: 4.5%;
+    top: 52%;
+    width: 255px;
+    gap: 16px;
+    z-index: 25;
+  }
+
+  .about-bio-wrap {
+    position: absolute;
+    left: 69%;
+    right: 4%;
+    top: 15%;
+    padding-left: 16px;
+  }
+
+  .about-vertical-divider {
+    bottom: -95px;
+  }
+
+  .about-hello {
+    font-size: 42px;
+  }
+
+  .about-bio-body {
+    font-size: 12.5px;
+    line-height: 1.54;
+    gap: 10px;
+    max-width: 240px;
+  }
+
+  .about-footer-statement {
+    position: absolute;
+    left: 46%;
+    transform: translateX(-50%);
+    top: calc(52% + 120px);
+    padding-top: 0;
+    width: max-content;
+    max-width: 90%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-stage {
+    min-height: 840px;
+  }
+
+  .about-portrait-frame {
+    left: 30%;
+    top: 15%;
+    width: 390px;
+    height: 390px;
+  }
+
+  .about-label {
+    left: 6%;
+    top: 24%;
+    max-width: none;
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+  }
+
+  .about-graphic-wrap {
+    left: 6%;
+    top: 40%;
+    width: 305px;
+  }
+
+  .about-info-grid {
+    left: 6%;
+    top: 59%;
+    width: 320px;
+    gap: 24px;
+  }
+
+  .about-bio-wrap {
+    left: 71%;
+    right: 5%;
+    top: 18%;
+    padding-left: 22px;
+  }
+
+  .about-vertical-divider {
+    bottom: -140px;
+  }
+
+  .about-hello {
+    font-size: 52px;
+  }
+
+  .about-bio-body {
+    font-size: 13.5px;
+    line-height: 1.58;
+    gap: 12px;
+    max-width: 280px;
+  }
+
+  .about-footer-statement {
+    left: 49%;
+    top: calc(15% + 390px + 54px);
+  }
+}
+
+/* ==========================================================================
+   DESKTOP (1280px - 1920px+) — Reference 1440px Proportions
+   Left Graphic: 10%-38% | Portrait: 31%-68% | Bio: 72%-92%
+   ========================================================================== */
+@media (min-width: 1280px) {
+  .about-root {
+    min-height: 880px;
+  }
+
+  .about-ambient-glow {
+    left: 4%;
+    bottom: 3%;
+    width: 480px;
+    height: 480px;
+  }
+
+  .about-stage {
+    min-height: 880px;
+  }
+
+  .about-portrait-frame {
+    left: 31%;
+    top: 16%;
+    width: clamp(470px, 36.8vw, 535px);
+    height: clamp(470px, 36.8vw, 535px);
+  }
+
+  .about-label {
+    left: 9.5%;
+    top: 26%;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+
+  .about-graphic-wrap {
+    left: 9.5%;
+    top: 46.5%;
+    transform: translateY(-50%);
+    width: clamp(360px, 28.5vw, 412px);
+  }
+
+  .about-info-grid {
+    left: 9.5%;
+    top: 66.5%;
+    width: clamp(360px, 28.5vw, 412px);
+    gap: 28px;
+  }
+
+  .about-info-block {
+    font-size: 12px;
+  }
+
+  .about-bio-wrap {
+    left: 72%;
+    right: 6%;
+    top: 20%;
+    padding-left: 24px;
+  }
+
+  .about-vertical-divider {
+    top: 6px;
+    bottom: -180px;
+  }
+
+  .about-hello-mask {
+    margin-bottom: 20px;
+  }
+
+  .about-hello {
+    font-size: clamp(52px, 4vw, 64px);
+  }
+
+  .about-bio-body {
+    font-size: 14px;
+    line-height: 1.62;
+    gap: 14px;
+    max-width: 330px;
+  }
+
+  .about-footer-statement {
+    left: 49.5%;
+    top: calc(16% + clamp(470px, 36.8vw, 535px) + 50px);
+    font-size: 13px;
+    letter-spacing: 0.11em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait-frame,
+  .about-graphic-wrap,
+  [data-about-pointer="graphic"],
+  [data-about-animate] {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}

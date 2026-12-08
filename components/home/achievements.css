@@ -1,0 +1,68 @@
+/* ==========================================================================
+   ACHIEVEMENTS & CREDENTIALS SECTION (#proof)
+   Compact deep-black editorial exhibition with thin milestone dividers and
+   horizontally draggable certificate gallery.
+   ========================================================================== */
+
+.achievements-root {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  border-top: 1px solid var(--color-border);
+  overflow-x: clip;
+  isolation: isolate;
+  padding-block: 44px;
+}
+
+:root[data-theme="light"] .achievements-root {
+  background-color: var(--color-bg);
+}
+
+@media (min-width: 768px) {
+  .achievements-root {
+    padding-block: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .achievements-root {
+    padding-block: 52px;
+  }
+}
+
+.achievements-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+  margin: 0;
+}
+
+.achievements-headline-mask {
+  display: block;
+  overflow: hidden;
+}
+
+/* Hide native scrollbar cleanly while preserving horizontal scroll & keyboard drag */
+.achievements-gallery-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.achievements-gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-achievements-animate],
+  [data-gallery-slide],
+  [data-card-image-mask],
+  [data-card-body] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
